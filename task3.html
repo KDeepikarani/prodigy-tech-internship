@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic-Tac-Toe Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #3a1c71, #d76d77, #ffaf7b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #fff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            justify-content: center;
+            margin: 20px auto;
+        }
+
+        .cell {
+            background: #f4f4f4;
+            border-radius: 10px;
+            font-size: 2.5rem;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cell:hover {
+            background: #ddd;
+        }
+
+        .cell.taken {
+            pointer-events: none;
+        }
+
+        .status {
+            font-size: 1.2rem;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-top: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background: #3498db;
+            color: white;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🎮 Tic-Tac-Toe</h1>
+        <div class="status" id="status">Player X's Turn</div>
+        <div class="board" id="board"></div>
+        <button onclick="resetGame()">Restart Game</button>
+    </div>
+
+    <script>
+        const board = document.getElementById("board");
+        const statusText = document.getElementById("status");
+        let currentPlayer = "X";
+        let gameActive = true;
+        let gameState = ["", "", "", "", "", "", "", "", ""];
+
+        // Winning combinations
+        const winningConditions = [
+            [0, 1, 2],
+            [3, 4, 5],
+            [6, 7, 8],
+            [0, 3, 6],
+            [1, 4, 7],
+            [2, 5, 8],
+            [0, 4, 8],
+            [2, 4, 6]
+        ];
+
+        // Create board cells
+        function createBoard() {
+            board.innerHTML = "";
+            gameState.forEach((cell, index) => {
+                const cellElement = document.createElement("div");
+                cellElement.classList.add("cell");
+                cellElement.dataset.index = index;
+                cellElement.addEventListener("click", handleCellClick);
+                board.appendChild(cellElement);
+            });
+        }
+
+        // Handle player move
+        function handleCellClick(e) {
+            const index = e.target.dataset.index;
+
+            if (gameState[index] !== "" || !gameActive) return;
+
+            gameState[index] = currentPlayer;
+            e.target.textContent = currentPlayer;
+            e.target.classList.add("taken");
+
+            checkWinner();
+            currentPlayer = currentPlayer === "X" ? "O" : "X";
+            if (gameActive) {
+                statusText.textContent = `Player ${currentPlayer}'s Turn`;
+            }
+        }
+
+        // Check for winner
+        function checkWinner() {
+            let roundWon = false;
+            for (let condition of winningConditions) {
+                let [a, b, c] = condition;
+                if (gameState[a] && gameState[a] === gameState[b] && gameState[a] === gameState[c]) {
+                    roundWon = true;
+                    break;
+                }
+            }
+
+            if (roundWon) {
+                statusText.textContent = `🎉 Player ${currentPlayer} Wins!`;
+                gameActive = false;
+                return;
+            }
+
+            if (!gameState.includes("")) {
+                statusText.textContent = "😲 It's a Draw!";
+                gameActive = false;
+            }
+        }
+
+        // Reset game
+        function resetGame() {
+            currentPlayer = "X";
+            gameActive = true;
+            gameState = ["", "", "", "", "", "", "", "", ""];
+            statusText.textContent = "Player X's Turn";
+            createBoard();
+        }
+
+        // Initialize
+        createBoard();
+    </script>
+</body>
+
+</html>

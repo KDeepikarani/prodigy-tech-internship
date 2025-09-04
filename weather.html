@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #2980b9, #6dd5fa, #ffffff);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .weather-app {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            width: 350px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        input {
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            width: 70%;
+            margin-right: 5px;
+        }
+
+        button {
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            background: #2980b9;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1c5a80;
+        }
+
+        .weather-result {
+            margin-top: 20px;
+            color: #fff;
+        }
+
+        .weather-result h2 {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="weather-app">
+        <h1>🌦 Weather App</h1>
+        <div>
+            <input type="text" id="cityInput" placeholder="Enter city name">
+            <button onclick="getWeather()">Search</button>
+        </div>
+        <br>
+        <button onclick="getLocationWeather()">📍 Use My Location</button>
+
+        <div class="weather-result" id="weatherResult"></div>
+    </div>
+
+    <script>
+        const apiKey = "1274b7458e08a7e6bb482955b29cfe8b"; // Your API key
+
+        async function getWeather() {
+            const city = document.getElementById("cityInput").value;
+            if (!city) return alert("Please enter a city name");
+
+            const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&appid=${apiKey}&units=metric`;
+            fetchWeather(url);
+        }
+
+        function getLocationWeather() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(position => {
+                    const lat = position.coords.latitude;
+                    const lon = position.coords.longitude;
+                    const url = `https://api.openweathermap.org/data/2.5/weather?lat=${lat}&lon=${lon}&appid=${apiKey}&units=metric`;
+                    fetchWeather(url);
+                });
+            } else {
+                alert("Geolocation is not supported by this browser.");
+            }
+        }
+
+        async function fetchWeather(url) {
+            try {
+                const response = await fetch(url);
+
+                if (!response.ok) {
+                    document.getElementById("weatherResult").innerHTML = "<p>⚠️ Error: Invalid request. Check your API key or city name.</p>";
+                    return;
+                }
+
+                const data = await response.json();
+
+                if (data.cod === 404) {
+                    document.getElementById("weatherResult").innerHTML = "<p>❌ City not found!</p>";
+                    return;
+                }
+
+                document.getElementById("weatherResult").innerHTML = `
+                    <h2>${data.name}, ${data.sys.country}</h2>
+                    <p><strong>${data.weather[0].main}</strong> - ${data.weather[0].description}</p>
+                    <p>🌡 Temperature: ${data.main.temp} °C</p>
+                    <p>💧 Humidity: ${data.main.humidity}%</p>
+                    <p>🌬 Wind Speed: ${data.wind.speed} m/s</p>
+                `;
+            } catch (error) {
+                document.getElementById("weatherResult").innerHTML = "<p>⚠️ Error fetching weather data</p>";
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Landing Page</title>
+    <style>
+        /* Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: transparent;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.3s ease, box-shadow 0.3s ease;
+            z-index: 1000;
+        }
+
+        nav.scrolled {
+            background: #1a1a1a;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: white;
+            font-weight: 500;
+            padding: 8px 12px;
+            transition: color 0.3s, background 0.3s;
+            border-radius: 5px;
+        }
+
+        nav ul li a:hover {
+            background: #ff9800;
+            color: #fff;
+        }
+
+        /* Landing Section */
+        header {
+            height: 100vh;
+            background: linear-gradient(to right, #3a1c71, #d76d77, #ffaf7b);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+        }
+
+        /* Other Sections */
+        section {
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        section:nth-child(even) {
+            background: #f4f4f4;
+        }
+
+        section:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                background: #333;
+                position: absolute;
+                top: 60px;
+                right: 0;
+                width: 200px;
+                display: none;
+            }
+
+            nav ul.show {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: block;
+                cursor: pointer;
+                color: white;
+                font-size: 22px;
+            }
+        }
+
+        @media (min-width: 769px) {
+            .menu-toggle {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="logo">MyWebsite</div>
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+        <ul id="menu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Landing Section -->
+    <header id="home">
+        <div>
+            <h1>Welcome to My Landing Page</h1>
+            <p>Scroll down to see the navbar effect</p>
+        </div>
+    </header>
+
+    <!-- Content Sections -->
+    <section id="about">
+        <h2>About Us</h2>
+        <p>We provide awesome services for our clients.</p>
+    </section>
+
+    <section id="services">
+        <h2>Services</h2>
+        <p>Web Development | App Development | UI/UX Design</p>
+    </section>
+
+    <section id="contact">
+        <h2>Contact</h2>
+        <p>Email us at info@example.com</p>
+    </section>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById("navbar");
+        window.addEventListener("scroll", () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add("scrolled");
+            } else {
+                navbar.classList.remove("scrolled");
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById("menu-toggle");
+        const menu = document.getElementById("menu");
+        menuToggle.addEventListener("click", () => {
+            menu.classList.toggle("show");
+        });
+    </script>
+
+</body>
+
+</html>
